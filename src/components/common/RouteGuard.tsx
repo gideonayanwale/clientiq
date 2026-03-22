@@ -6,8 +6,8 @@ interface RouteGuardProps {
   children: React.ReactNode;
 }
 
-// Please add the pages that can be accessed without logging in to PUBLIC_ROUTES.
-const PUBLIC_ROUTES = ['/login', '/403', '/404',"/"];
+// Public routes that don't require authentication
+const PUBLIC_ROUTES = ['/login', '/403', '/404', '/', '/form', '/form/*', '/confirmation', '/resume/*'];
 
 function matchPublicRoute(path: string, patterns: string[]) {
   return patterns.some(pattern => {

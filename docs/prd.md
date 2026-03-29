@@ -3,7 +3,7 @@
 ## 1. Application Overview
 
 - **Application Name:** ClientIQ — AI-Powered Client Discovery Form
-- **Description:** A smart, AI-driven client intake and discovery platform that collects client information through a dynamic, adaptive questionnaire. The system uses a predefined question bank combined with AI-generated follow-up questions to deeply understand each client's needs. All responses are stored per submission in a backend database and accessible via an admin dashboard, with automated email notifications sent to the product owner upon each submission. A final AI-generated PRD summary is produced at the end of each session. AI features are powered via the configured API key.
+- **Description:** A smart, AI-driven client intake and discovery platform that collects client information through a dynamic, adaptive questionnaire. The system uses a predefined question bank combined with AI-generated follow-up questions to deeply understand each client's needs. All responses are stored per submission in a backend database and accessible via an admin dashboard, with automated email notifications sent to the product owner upon each submission. A final AI-generated PRD summary is produced at the end of each session. AI features are powered via the configured API key. The application integrates the ui-ux-pro-max global skill and frontend website skill, and is presented in a minimalist visual style.
 
 ---
 
@@ -54,6 +54,8 @@ ClientIQ
 - Prominent call-to-action button: Start Discovery.
 - No client-side authentication or signup required — fully open/public.
 - If a client has a saved session (via a unique resume link sent to their email), they can resume from where they left off.
+- **Minimalist design:** Clean, uncluttered layout with generous whitespace, a restrained color palette (neutral tones with a single accent color), and minimal decorative elements. Typography is clear and purposeful.
+- **Global skill integration:** The ui-ux-pro-max global skill and frontend website skill are installed and applied across all client-facing and admin-facing pages to ensure consistent, high-quality UI/UX standards throughout the application.
 
 ---
 
@@ -164,6 +166,7 @@ Draws from Question Bank Sections 11–15 + Bonus:
 
 #### Progress Indicator
 - A visible progress bar or phase indicator shows the client which phase they are in and approximate completion percentage.
+- Styled in a minimalist manner: thin, understated progress bar with clear phase labels.
 
 ---
 
@@ -195,6 +198,7 @@ Draws from Question Bank Sections 11–15 + Bonus:
 - Email and password login.
 - No social login required.
 - Secure session management.
+- Minimalist login layout: centered card, minimal fields, no decorative imagery.
 
 ---
 
@@ -207,6 +211,7 @@ Draws from Question Bank Sections 11–15 + Bonus:
   - Submission date and time
   - Completion status (Completed / Partial / Saved/Pending / Expired)
 - Clicking a row opens the Submission Detail view.
+- Minimalist table design: clean rows, subtle dividers, no heavy borders or decorative chrome.
 
 ---
 
@@ -229,29 +234,31 @@ Draws from Question Bank Sections 11–15 + Bonus:
 
 1. **No client authentication:** The form is fully public. Clients are identified by their email address and unique session ID only.
 2. **AI API key:** All AI-powered features use the API key sk-orbit-3efa1f78e0d2da3bc9b63983824d2e5das. This key is configured server-side and must not be exposed to the client.
-3. **Database storage:** All application data is persisted in a backend database, including:
+3. **Global skill integration:** The ui-ux-pro-max global skill and frontend website skill are installed and applied globally across the entire application. These skills govern the overall UI/UX quality standard and frontend presentation layer.
+4. **Minimalist design system:** All pages adhere to a minimalist visual language — neutral color palette, single accent color, generous whitespace, clean typography, and no unnecessary decorative elements. This applies to both client-facing and admin-facing interfaces.
+5. **Database storage:** All application data is persisted in a backend database, including:
   - Client sessions (session ID, client name, email, creation timestamp, last activity timestamp, status)
   - Question responses (session ID, question ID/reference, question text, answer text, skipped flag, source — predefined or AI-generated, phase, timestamp)
   - AI-generated follow-up questions and their answers (linked to parent question and session)
   - Submission records (session ID, submission timestamp, completion status)
   - AI-generated PRD summaries (linked to submission record, content, generation status, generation timestamp)
   - Admin account credentials (hashed password, email)
-4. **Early submission rule:** A client may submit at any time after completing Step 1. All questions not yet answered at the point of early submission are automatically marked as skipped in the database. The submission status is recorded as Partial. The full post-submission flow (confirmation, admin email, AI PRD generation) is triggered regardless of how many questions were answered.
-5. **Email notification on submission:** Every time a client submits the form (whether fully completed or partial/early), an automated email is sent to the admin's registered email address containing:
+6. **Early submission rule:** A client may submit at any time after completing Step 1. All questions not yet answered at the point of early submission are automatically marked as skipped in the database. The submission status is recorded as Partial. The full post-submission flow (confirmation, admin email, AI PRD generation) is triggered regardless of how many questions were answered.
+7. **Email notification on submission:** Every time a client submits the form (whether fully completed or partial/early), an automated email is sent to the admin's registered email address containing:
   - Client name and email
   - All answers in full, grouped by phase
   - A link to the submission detail in the dashboard
   - The AI-generated PRD summary
-6. **Save & resume via email link:** The resume link is tied to the session ID stored in the database. Anyone with the link can resume the session — no password required on the client side. The system retrieves the full session state from the database upon resume.
-7. **AI question generation rules:**
+8. **Save & resume via email link:** The resume link is tied to the session ID stored in the database. Anyone with the link can resume the session — no password required on the client side. The system retrieves the full session state from the database upon resume.
+9. **AI question generation rules:**
   - The AI must not ask questions already answered.
   - The AI must not ask questions made irrelevant by prior answers.
   - The AI may generate a maximum of 3 follow-up questions per predefined question before moving on.
   - The AI must maintain a consistent, professional, and conversational tone throughout.
-8. **Phase progression:** The form advances to the next phase only after the client has answered or skipped all non-AI-generated questions in the current phase.
-9. **PRD generation:** The AI PRD is generated server-side upon final submission using the configured API key, and stored in the database. It is not editable by the client. The admin may view it but cannot edit it in this version.
-10. **Session expiry:** Saved (incomplete) sessions inactive for 30 days are marked as Expired in the database. Expired sessions are no longer resumable but remain visible in the dashboard as Expired.
-11. **Responsive design:** All client-facing pages and the admin dashboard must be fully responsive across mobile, tablet, and desktop.
+10. **Phase progression:** The form advances to the next phase only after the client has answered or skipped all non-AI-generated questions in the current phase.
+11. **PRD generation:** The AI PRD is generated server-side upon final submission using the configured API key, and stored in the database. It is not editable by the client. The admin may view it but cannot edit it in this version.
+12. **Session expiry:** Saved (incomplete) sessions inactive for 30 days are marked as Expired in the database. Expired sessions are no longer resumable but remain visible in the dashboard as Expired.
+13. **Responsive design:** All client-facing pages and the admin dashboard must be fully responsive across mobile, tablet, and desktop.
 
 ---
 
@@ -275,6 +282,8 @@ Draws from Question Bank Sections 11–15 + Bonus:
 
 ## 6. Acceptance Criteria
 
+- The ui-ux-pro-max global skill and frontend website skill are installed and applied globally across all pages.
+- All pages follow a consistent minimalist design language: neutral palette, single accent color, generous whitespace, clean typography, and no unnecessary decorative elements.
 - A client can complete the full form without creating an account or signing up.
 - Name and email are collected at Step 1 before any questions are shown.
 - After completing Step 1, a client can submit the form at any point during the question phases without being required to finish all questions.

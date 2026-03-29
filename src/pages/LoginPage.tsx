@@ -49,9 +49,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background gradient-mesh">
       {/* Header */}
-      <header className="border-b border-border/40 bg-background">
+      <header className="border-b border-border/40 glass">
         <div className="container mx-auto px-6 py-5">
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-semibold tracking-tight">ClientIQ</h1>
@@ -59,7 +59,7 @@ export default function LoginPage() {
               variant="ghost"
               size="sm"
               onClick={() => navigate('/')}
-              className="text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground transition-smooth"
             >
               <ArrowLeft className="mr-2 w-4 h-4" />
               Back to Home
@@ -70,9 +70,9 @@ export default function LoginPage() {
 
       {/* Main Content */}
       <main className="flex-1 flex items-center justify-center px-6 py-16">
-        <Card className="w-full max-w-md fade-in hover-lift">
+        <Card className="w-full max-w-md fade-in card-realistic shadow-elevated texture">
           <CardHeader className="space-y-3 text-center">
-            <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+            <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shadow-soft">
               <Lock className="w-6 h-6 text-primary" />
             </div>
             <CardTitle className="text-3xl font-light">
@@ -100,7 +100,7 @@ export default function LoginPage() {
                     required
                     placeholder="Enter your username"
                     disabled={loading}
-                    className="pl-10"
+                    className="pl-10 shadow-soft"
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -122,7 +122,7 @@ export default function LoginPage() {
                     required
                     placeholder="Enter your password"
                     disabled={loading}
-                    className="pl-10"
+                    className="pl-10 shadow-soft"
                     minLength={6}
                   />
                 </div>
@@ -134,14 +134,19 @@ export default function LoginPage() {
               </div>
 
               {isSignUp && (
-                <div className="p-3 rounded-lg bg-muted/50 border border-border">
+                <div className="p-3 rounded-lg glass shadow-soft border border-border/50">
                   <p className="text-xs text-muted-foreground">
                     ℹ️ The first user to sign up will automatically become the admin
                   </p>
                 </div>
               )}
 
-              <Button type="submit" className="w-full" disabled={loading} size="lg">
+              <Button 
+                type="submit" 
+                className="w-full btn-realistic shadow-elevated" 
+                disabled={loading} 
+                size="lg"
+              >
                 {loading ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
               </Button>
 
@@ -149,7 +154,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setIsSignUp(!isSignUp)}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-smooth"
                   disabled={loading}
                 >
                   {isSignUp

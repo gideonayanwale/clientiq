@@ -6,9 +6,9 @@ export default function ConfirmationPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background gradient-mesh">
       {/* Header */}
-      <header className="border-b border-border/40 bg-background">
+      <header className="border-b border-border/40 glass">
         <div className="container mx-auto px-6 py-5">
           <h1 className="text-2xl font-semibold tracking-tight">ClientIQ</h1>
         </div>
@@ -20,7 +20,7 @@ export default function ConfirmationPage() {
           {/* Success Icon */}
           <div className="flex justify-center scale-in">
             <div className="relative">
-              <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center">
+              <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center shadow-elevated pulse-glow">
                 <CheckCircle2 className="w-12 h-12 text-primary" />
               </div>
               <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
@@ -40,8 +40,8 @@ export default function ConfirmationPage() {
 
           {/* Info Cards */}
           <div className="grid md:grid-cols-2 gap-6 pt-4 fade-in" style={{ animationDelay: '400ms' }}>
-            <div className="p-6 rounded-lg border border-border bg-muted/30 text-left space-y-3">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+            <div className="p-6 rounded-xl glass shadow-soft text-left space-y-3 hover-lift texture">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shadow-soft">
                 <Mail className="w-5 h-5 text-primary" />
               </div>
               <h3 className="font-medium">Check Your Email</h3>
@@ -50,8 +50,8 @@ export default function ConfirmationPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-lg border border-border bg-muted/30 text-left space-y-3">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+            <div className="p-6 rounded-xl glass shadow-soft text-left space-y-3 hover-lift texture">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shadow-soft">
                 <CheckCircle2 className="w-5 h-5 text-primary" />
               </div>
               <h3 className="font-medium">What's Next?</h3>
@@ -66,7 +66,7 @@ export default function ConfirmationPage() {
             <Button
               variant="outline"
               onClick={() => navigate('/')}
-              className="group"
+              className="group shadow-soft hover:shadow-elevated transition-smooth"
             >
               <ArrowLeft className="mr-2 w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Return to Home
@@ -76,7 +76,7 @@ export default function ConfirmationPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border/40 bg-background">
+      <footer className="border-t border-border/40 glass">
         <div className="container mx-auto px-6 py-8">
           <div className="text-center text-sm text-muted-foreground">
             © 2026 ClientIQ. All rights reserved.
